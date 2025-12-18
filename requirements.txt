@@ -1,1 +1,9 @@
-mysql-connector-python
+# File: requirements.txt
+# Letakkan file ini di ROOT folder project
+# Install dengan: pip install -r requirements.txt
+
+# Faker untuk generate data dummy
+Faker==20.1.0
+
+# MySQL connector untuk koneksi ke database
+mysql-connector-python==8.2.0
