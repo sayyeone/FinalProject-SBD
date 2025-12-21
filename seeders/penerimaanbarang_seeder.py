@@ -1,5 +1,3 @@
-# File: seeders/penerimaanbarang_seeder.py
-# Letakkan file ini di folder: seeders/penerimaanbarang_seeder.py
 
 from faker import Faker
 import random
@@ -21,19 +19,14 @@ keterangan_list = [
 ]
 
 def seed_penerimaanbarang(jumlah=2000):
-    """
-    Generate data penerimaan barang sebanyak 2000 records
-    AUTO_INCREMENT untuk id_penerimaan
-    """
+
     conn = get_connection()
     if not conn:
         return
     
     cursor = conn.cursor()
     
-    print(f"🔄 Mulai generate {jumlah} data penerimaan barang...")
     
-    # Skip id_penerimaan karena AUTO_INCREMENT
     query = """
     INSERT INTO penerimaanbarang 
     (tanggal_penerimaan, nomor_po, status_penerimaan, keterangan, id_supplier, id_pelanggan) 
@@ -58,12 +51,10 @@ def seed_penerimaanbarang(jumlah=2000):
         if len(data_batch) >= batch_size or i == jumlah:
             cursor.executemany(query, data_batch)
             conn.commit()
-            print(f"✅ Inserted {i}/{jumlah} penerimaan barang")
             data_batch = []
     
     cursor.close()
     conn.close()
-    print(f"✅ Selesai generate {jumlah} data penerimaan barang")
 
 if __name__ == "__main__":
     seed_penerimaanbarang(2000)

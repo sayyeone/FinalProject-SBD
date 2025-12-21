@@ -1,7 +1,3 @@
-# File: seeders/transaksi_seeder.py
-# Letakkan file ini di folder: seeders/transaksi_seeder.py
-# ⚠️ TABEL BESAR: 500,000 records
-
 from faker import Faker
 import random
 from datetime import datetime, timedelta
@@ -14,21 +10,14 @@ fake = Faker('id_ID')
 metode_pembayaran = ['Kartu Kredit', 'Transfer Bank', 'E-Wallet', 'COD', 'Debit']
 
 def seed_transaksi(jumlah=500000):
-    """
-    Generate data transaksi sebanyak 500,000 records
-    AUTO_INCREMENT jadi ga perlu include id_transaksi
-    TABEL BESAR - Proses akan memakan waktu!
-    """
+
     conn = get_connection()
     if not conn:
         return
     
     cursor = conn.cursor()
     
-    print(f"🔄 Mulai generate {jumlah:,} data transaksi...")
-    print("⏳ Ini akan memakan waktu cukup lama, mohon tunggu...")
     
-    # Skip id_transaksi karena AUTO_INCREMENT
     query = """
     INSERT INTO transaksi 
     (tanggal_transaksi, total_biaya, metode_pembayaran, id_pegawai, id_pelanggan) 
@@ -52,12 +41,10 @@ def seed_transaksi(jumlah=500000):
         if len(data_batch) >= batch_size or i == jumlah:
             cursor.executemany(query, data_batch)
             conn.commit()
-            print(f"✅ Progress: {i:,}/{jumlah:,} transaksi ({(i/jumlah)*100:.1f}%)")
             data_batch = []
     
     cursor.close()
     conn.close()
-    print(f"✅ Selesai generate {jumlah:,} data transaksi")
 
 if __name__ == "__main__":
     seed_transaksi(500000)

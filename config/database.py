@@ -1,20 +1,16 @@
-# File: config/database.py
-# Letakkan file ini di folder: config/database.py
+
 
 import mysql.connector
 from mysql.connector import Error
 
 def get_connection():
-    """
-    Membuat koneksi ke database MySQL
-    Returns: connection object atau None jika gagal
-    """
+
     try:
         connection = mysql.connector.connect(
             host='localhost',
             database='db_tokobj',
             user='root',
-            password=''  # Kosongkan kalau ga ada password
+            password=''
         )
         
         if connection.is_connected():

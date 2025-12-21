@@ -1,5 +1,3 @@
-# File: seeders/pengirim_seeder.py
-# Letakkan file ini di folder: seeders/pengirim_seeder.py
 
 from faker import Faker
 import random
@@ -14,19 +12,14 @@ metode_pengiriman = ['JNE', 'J&T', 'SiCepat', 'POS Indonesia', 'AnterAja', 'Ninj
 status_pengiriman = ['Diproses', 'Dalam Pengiriman', 'Tiba di Tujuan', 'Diterima', 'Dikembalikan']
 
 def seed_pengirim(jumlah=3000):
-    """
-    Generate data pengiriman sebanyak 3000 records
-    AUTO_INCREMENT untuk id_pengiriman
-    """
+
     conn = get_connection()
     if not conn:
         return
     
     cursor = conn.cursor()
     
-    print(f"🔄 Mulai generate {jumlah} data pengiriman...")
     
-    # Skip id_pengiriman karena AUTO_INCREMENT
     query = """
     INSERT INTO pengirim 
     (tanggal_kirim, metode_pengiriman, status_pengiriman, estimasi_tiba, id_transaksi) 
@@ -43,22 +36,19 @@ def seed_pengirim(jumlah=3000):
         metode = random.choice(metode_pengiriman)
         status = random.choice(status_pengiriman)
         
-        # Estimasi tiba 2-7 hari setelah tanggal kirim
         estimasi_tiba = tanggal_kirim + timedelta(days=random.randint(2, 7))
         
-        id_transaksi = random.randint(1, min(jumlah, 500000))  # FK ke transaksi
+        id_transaksi = random.randint(1, min(jumlah, 500000)) 
         
         data_batch.append((tanggal_kirim, metode, status, estimasi_tiba, id_transaksi))
         
         if len(data_batch) >= batch_size or i == jumlah:
             cursor.executemany(query, data_batch)
             conn.commit()
-            print(f"✅ Inserted {i}/{jumlah} pengiriman")
             data_batch = []
     
     cursor.close()
     conn.close()
-    print(f"✅ Selesai generate {jumlah} data pengiriman")
 
 if __name__ == "__main__":
     seed_pengirim(3000)

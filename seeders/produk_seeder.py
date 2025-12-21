@@ -1,7 +1,3 @@
-# File: seeders/produk_seeder.py
-# Letakkan file ini di folder: seeders/produk_seeder.py
-# ⚠️ TABEL BESAR: 500,000 records
-
 from faker import Faker
 import random
 import sys
@@ -16,19 +12,11 @@ ukuran = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 warna = ['Merah', 'Biru', 'Kuning', 'Hijau', 'Hitam', 'Putih', 'Pink', 'Abu-abu']
 
 def seed_produk(jumlah=500000):
-    """
-    Generate data produk sebanyak 500,000 records
-    AUTO_INCREMENT jadi ga perlu include id_produk
-    TABEL BESAR - Proses akan memakan waktu!
-    """
     conn = get_connection()
     if not conn:
         return
     
     cursor = conn.cursor()
-    
-    print(f"🔄 Mulai generate {jumlah:,} data produk...")
-    print("⏳ Ini akan memakan waktu cukup lama, mohon tunggu...")
     
     # Skip id_produk karena AUTO_INCREMENT
     query = """
@@ -56,12 +44,10 @@ def seed_produk(jumlah=500000):
         if len(data_batch) >= batch_size or i == jumlah:
             cursor.executemany(query, data_batch)
             conn.commit()
-            print(f"✅ Progress: {i:,}/{jumlah:,} produk ({(i/jumlah)*100:.1f}%)")
             data_batch = []
     
     cursor.close()
     conn.close()
-    print(f"✅ Selesai generate {jumlah:,} data produk")
 
 if __name__ == "__main__":
     seed_produk(500000)

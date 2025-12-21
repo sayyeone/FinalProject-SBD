@@ -1,5 +1,3 @@
-# File: seeders/pegawai_seeder.py
-# Letakkan file ini di folder: seeders/pegawai_seeder.py
 
 from faker import Faker
 import random
@@ -15,19 +13,14 @@ jabatan_list = [
 ]
 
 def seed_pegawai(jumlah=3000):
-    """
-    Generate data pegawai sebanyak 3000 records
-    AUTO_INCREMENT jadi ga perlu include id_pegawai
-    """
+
     conn = get_connection()
     if not conn:
         return
     
     cursor = conn.cursor()
     
-    print(f"🔄 Mulai generate {jumlah} data pegawai...")
     
-    # Skip id_pegawai karena AUTO_INCREMENT
     query = "INSERT INTO pegawai (nama_pegawai, jabatan, alamat, kontak) VALUES (%s, %s, %s, %s)"
     
     batch_size = 1000
@@ -44,12 +37,10 @@ def seed_pegawai(jumlah=3000):
         if len(data_batch) >= batch_size or i == jumlah:
             cursor.executemany(query, data_batch)
             conn.commit()
-            print(f"✅ Inserted {i}/{jumlah} pegawai")
             data_batch = []
     
     cursor.close()
     conn.close()
-    print(f"✅ Selesai generate {jumlah} data pegawai")
 
 if __name__ == "__main__":
     seed_pegawai(3000)
